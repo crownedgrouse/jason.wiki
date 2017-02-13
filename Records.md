@@ -44,7 +44,7 @@ Loading this header file with shell helper function `rr/1` let you see the usual
                                     'GlossSee' = "markup"}}}}}
 
 ```
-Nested records can then be accessed without argonaut module functions inside the shell.
+Nested records can then be accessed without argonaut module functions inside the shell by using usual Erlang syntax.
 
 ```
 4> (B#'22207878'.glossary)#'34707836'.title .
