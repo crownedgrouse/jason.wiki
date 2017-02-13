@@ -4,7 +4,7 @@
 
 ### Shell facility
 
-Using JSON to Record decoding in Erlang shell is facilitated by the possibility to create a header file with all record definitions discovered in the jason structure. 
+Using JSON to Record decoding in Erlang shell is facilitated by the possibility to create a header file with all record definitions discovered in the JSON structure. 
 Use option `{to, "/path/to/a/file"}` where the target file MUST be non existing OR empty (upper directory MUST exists).
 Loading this header file with shell helper function `rr/1` let you see the usual record structures.
 
