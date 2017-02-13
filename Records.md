@@ -4,8 +4,12 @@
 
 ### Shell facility
 
+Using JSON to Record decoding in Erlang shell is facilitated by the possibility to create a header file with all record definitions discovered in the jason structure. 
+Use option `{to, "/path/to/a/file"}` where the target file MUST be non existing OR empty (upper directory MUST exists).
+Loading this header file with shell helper function `rr/1` let you see the usual record structures.
+
 ```
-1> {ok, B} = jason:decode_file("priv/ref1.json",[{mode, record}, {to, "/tmp/test.hrl"}]).
+1> {ok, A} = jason:decode_file("priv/ref1.json",[{mode, record}, {to, "/tmp/records.hrl"}]).
 {ok,{'22207878',{'34707836',"example glossary",
                             {'6257036',"S",
                                        {'131402670',{'49933946',"SGML","SGML",
@@ -14,10 +18,10 @@
                                                                 {'111785629',"A meta-markup language, used to create markup languages such as DocBook.",
                                                                              ["GML","XML"]},
                                                                 "markup"}}}}}}
-2> rr("/tmp/test.hrl").
+2> rr("/tmp/records.hrl").
 ['111785629','131402670','22207878','34707836','49933946',
  '6257036']
-3> B.
+3> A.
 #'22207878'{
     glossary = 
         #'34707836'{
@@ -40,3 +44,4 @@
                                     'GlossSee' = "markup"}}}}}
 
 ```
+Nested records can then be accessed without argonaut module functions inside the shell.
