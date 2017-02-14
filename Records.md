@@ -49,6 +49,28 @@ Loading this header file with shell helper function `rr/1` let you see the usual
 Nested records can then be accessed without argonaut module functions inside the shell by using usual Erlang syntax.
 
 ```
-4> (B#'22207878'.glossary)#'34707836'.title .
+4> (A#'22207878'.glossary)#'34707836'.title .
 "example glossary"
+5> B = A#'22207878'{glossary = (A#'22207878'.glossary)#'34707836'{title = "another example" }}.                                                                       
+#'22207878'{                                                                                                                                                          
+    glossary =                                                                                                                                                        
+        #'34707836'{                                                                                                                                                  
+            title = "another example",                                                                                                                                
+            'GlossDiv' = 
+                #'6257036'{
+                    title = "S",
+                    'GlossList' = 
+                        #'131402670'{
+                            'GlossEntry' = 
+                                #'49933946'{
+                                    'ID' = "SGML",'SortAs' = "SGML",
+                                    'GlossTerm' = "Standard Generalized Markup Language",
+                                    'Acronym' = "SGML",'Abbrev' = "ISO 8879:1986",
+                                    'GlossDef' = 
+                                        #'111785629'{
+                                            para = 
+                                                "A meta-markup language, used to create markup languages such as DocBook.",
+                                            'GlossSeeAlso' = ["GML","XML"]},
+                                    'GlossSee' = "markup"}}}}}
+
 ```
