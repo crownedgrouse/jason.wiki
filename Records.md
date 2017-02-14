@@ -1,5 +1,23 @@
 # Records
 
+## Preamble
+### Automatic ad hoc record modules
+
+The problem with JSON object translated to Erlang record, is the need to know the record structure before decoding.
+
+`jason` solve this problem by creating and loading at runtime modules declaring and exporting record type, and functions to manage the record.
+
+The module and the record are a same atom computed from a hash (phash/2) on record keys and value types.
+`{'akey' = "a string"}` and `{'akey' = "another string"}` are considered same objects, while `{'akey' = "a string"}` and `{'akey' = 1.2 }` are not the same and result in two differents modules.
+
+Those modules are Jason's crew, so they will be called hereafter `argonauts`.
+
+### Argonaut modules
+Argonaut modules are compiled and loaded in VM only once at first object match while decoding JSON structure. This can lead to a non negligible time overhead at first call. All subsequent calls won't have any overhead, while modules are still loaded. 
+Rebooting the VM will remove all argonauts module at next start, unless they were dumped on disk in a directory in include path).
+
+Tip : Decoding a JSON sample could be reasonable as part of your process' initialization.
+
 ## Decoding
 
 ### Shell facility
