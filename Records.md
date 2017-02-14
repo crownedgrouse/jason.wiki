@@ -1,5 +1,9 @@
 # Records
 
+* [Preamble](#preamble)
+   * [Automatic ad hoc record modules](#automatic-ad-hoc-record-modules)
+* [Decoding](#decoding)
+
 ## Preamble
 ### Automatic ad hoc record modules
 
