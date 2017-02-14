@@ -2,9 +2,14 @@
 
 * [Preamble](#preamble)
    * [Automatic ad hoc record modules](#automatic-ad-hoc-record-modules)
+   * [Argonaut modules](#argonaut-modules)
 * [Decoding](#decoding)
+   * [Shell facility](#shell-facility)
 
 ## Preamble
+* [Automatic ad hoc record modules](#automatic-ad-hoc-record-modules)
+* [Argonaut modules](#argonaut-modules)
+
 ### Automatic ad hoc record modules
 
 The problem with JSON object translated to Erlang record, is the need to know the record structure before decoding.
@@ -77,6 +82,7 @@ Call to `'22207878':new/0` give a complete nested new record.
 ```
 
 ## Decoding
+* [Shell facility](#shell-facility)
 
 ### Shell facility
 
