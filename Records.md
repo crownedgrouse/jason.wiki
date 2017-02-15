@@ -14,7 +14,7 @@
 
 The problem with JSON object translated to Erlang record, is the need to know the record structure before decoding.
 
-`jason` solve this problem by creating and loading at runtime modules declaring and exporting record type, and functions to manage the record.
+`jason` solve this problem by creating and loading at runtime dynamically named modules declaring and exporting  record type, and functions to manage it.
 
 The module and the record names are a same atom computed from a hash (phash/2) on object keys and value types.
 `{"akey" = "a string"}` and `{"akey" = "another string"}` are considered same objects, while `{"akey" = "a string"}` and `{"akey" = 1.2 }` are not the same and result in two different modules.
