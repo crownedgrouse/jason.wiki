@@ -31,6 +31,7 @@ Argonauts modules are exporting :
 * A module attribute called `jason` with `argonaut` as value (to distinguish them)
 * record type as opaque 'xxxx':'xxxx'() where 'xxxx' is record/module name
 * fields/0 function for list of record fields
+* size/0 function for size of record
 * def/0 function for a string representation of record's definition
 * arity 1 function to get a key value of record (for each key)
 * arity 2 function to modify a key value of record (for each key)
