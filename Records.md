@@ -80,6 +80,12 @@ Call to `'22207878':new/0` returns a complete nested new record.
                                     'GlossSee' = []}}}}}
 
 ```
+There is another advantage to use `argonaut` module arity 2 functions : Guards are protecting from affecting invalid values, while ,basically, Erlang does not protect to affect invalid  data to a record field, even typed in record definition.
+
+```
+
+```
+
 
 ## Decoding
 * [Shell facility](#shell-facility)
