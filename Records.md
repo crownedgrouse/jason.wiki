@@ -42,6 +42,7 @@ Argonauts modules are exporting :
 [{module,'22207878'},
  {exports,[{new,0},
            {fields,0},
+           {size,0},
            {def,0},
            {glossary,1},
            {glossary,2},
