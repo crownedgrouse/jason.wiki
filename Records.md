@@ -22,7 +22,7 @@ The module and the record names are a same atom computed from a hash (phash/2) o
 Those modules are Jason's crew, so they will be called hereafter `argonauts`.
 
 ### Argonaut modules
-Argonaut modules are compiled and loaded in VM only once at first object match while decoding JSON structure. This can lead to a non negligible time overhead at first call. All subsequent calls won't have any overhead, while modules are still loaded. 
+Argonaut modules are compiled and loaded in VM only once at first object match while decoding JSON structure. This can lead to a non negligible time overhead at first call, linear to number of *different* objects found. All subsequent calls won't have any overhead, while modules are still loaded. 
 Rebooting the VM will remove all argonauts module at next start, unless they were dumped on disk in a directory in include path.
 
 Tip : Decoding a JSON sample could be reasonable as part of your process' initialization, in order to create argonaut modules needed by your process. This is however not mandatory if first decoding call overhead can be bearable.
