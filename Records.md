@@ -28,6 +28,7 @@ Rebooting the VM will remove all argonauts module at next start, unless they wer
 Tip : Decoding a JSON sample could be reasonable as part of your process' initialization, in order to create argonaut modules needed by your process. This is however not mandatory if first decoding call overhead can be bearable.
 
 Argonauts modules are exporting : 
+* A module attribute called `jason` with `argonaut` as value (to distinguish them)
 * record type as opaque 'xxxx':'xxxx'() where 'xxxx' is record/module name
 * fields/0 function for list of record fields
 * def/0 function for a string representation of record's definition
@@ -45,7 +46,8 @@ Argonauts modules are exporting :
            {glossary,2},
            {module_info,0},
            {module_info,1}]},
- {attributes,[{vsn,[81124041750904415376220006066684788135]}]},
+ {attributes,[{vsn,[81124041750904415376220006066684788135]},
+              {jason,[argonaut]}]},
  {compile,[{options,[]},{version,"7.0.3"}]},
  {native,false},
  {md5,<<61,7,236,16,44,66,129,140,127,117,138,248,85,109,
