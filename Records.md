@@ -5,6 +5,7 @@
    * [Argonaut modules](#argonaut-modules)
 * [Decoding](#decoding)
    * [Shell facility](#shell-facility)
+   * [Customizing record definitions](#customizing-record-definitions)
 
 ## Preamble
 * [Automatic ad hoc record modules](#automatic-ad-hoc-record-modules)
@@ -134,6 +135,7 @@ There is another advantage to use `argonaut` module arity 2 functions : Guards a
 
 ## Decoding
 * [Shell facility](#shell-facility)
+* [Customizing record definitions](#customizing-record-definitions)
 
 ### Shell facility
 
@@ -208,3 +210,10 @@ Nested records can then be accessed without argonaut module functions inside the
                                     'GlossSee' = "markup"}}}}}
 
 ```
+### Customizing record definitions
+
+Once a .hrl file written to disk, you can easily use it for your own : 
+* include it in your own modules' code
+* modify it to set your own default values (default are : string = "", integer = 0, float = 0.0 and literal = null)
+* give a more human readable name to record instead of hash atoms
+ 
