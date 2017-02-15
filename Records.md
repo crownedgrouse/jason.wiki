@@ -59,7 +59,7 @@ Using `fields/0` and `def/0` on this example show that '22207878' record use onl
 "-record('22207878', {glossary  = '34707836':new()  :: '34707836':'34707836'()})."
 ```
 As decoding is done bottom-up by leex/yecc parser, nested objects are cleanly handled.
-Call to `'22207878':new/0` give a complete nested new record.
+Call to `'22207878':new/0` returns a complete nested new record.
 
 ```
 4> '22207878':new().
