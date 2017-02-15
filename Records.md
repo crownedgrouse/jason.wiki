@@ -83,6 +83,47 @@ Call to `'22207878':new/0` returns a complete nested new record.
 There is another advantage to use `argonaut` module arity 2 functions : Guards are protecting from affecting invalid values, while ,basically, Erlang does not protect to affect invalid  data to a record field, even typed in record definition.
 
 ```
+5> B = A#'22207878'{glossary= "invalid value"}.  % Hirk !
+#'22207878'{glossary = "invalid value"}
+6> C = '22207878':glossary(A, "invalid value").  % Raise exception on invalid value
+** exception error: no function clause matching '22207878':glossary(#'22207878'{
+                                                                     glossary = 
+                                                                      #'34707836'{
+                                                                       title = "example glossary",
+                                                                       'GlossDiv' = 
+                                                                        #'6257036'{
+                                                                         title = "S",
+                                                                         'GlossList' = 
+                                                                          #'131402670'{
+                                                                           'GlossEntry' = 
+                                                                            #'49933946'{
+                                                                             'ID' = "SGML",'SortAs' = "SGML",
+                                                                             'GlossTerm' = "Standard Generalized Markup Language",
+                                                                             'Acronym' = "SGML",'Abbrev' = "ISO 8879:1986",
+                                                                             'GlossDef' = 
+                                                                              #'111785629'{
+                                                                               para = 
+                                                                                "A meta-markup language, used to create markup languages such as DocBook.",
+                                                                               'GlossSeeAlso' = ["GML","XML"]},
+                                                                             'GlossSee' = "markup"}}}}},
+                                                                    "invalid value") (, line 1)
+7> C = '22207878':glossary(A, #'34707836'{title="A valid glossary title"}).
+#'22207878'{
+    glossary = 
+        #'34707836'{
+            title = "A valid glossary title",
+            'GlossDiv' = 
+                #'6257036'{
+                    title = [],
+                    'GlossList' = 
+                        #'131402670'{
+                            'GlossEntry' = 
+                                #'49933946'{
+                                    'ID' = [],'SortAs' = [],'GlossTerm' = [],'Acronym' = [],
+                                    'Abbrev' = [],
+                                    'GlossDef' = #'111785629'{para = [],'GlossSeeAlso' = []},
+                                    'GlossSee' = []}}}}}
+
 
 ```
 
