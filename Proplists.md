@@ -1,7 +1,7 @@
 # Proplists
 
 ## Decoding
-JSON decoding to Erlang map need the option `{mode, proplist}`.
+JSON decoding to Erlang proplists need the option `{mode, proplist}`.
 
 ```
 1> {ok, A} = jason:decode_file("priv/ref1.json",[{mode, proplist}]).  
