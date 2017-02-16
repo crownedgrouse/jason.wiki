@@ -116,6 +116,8 @@ There is another advantage to use `argonaut` module arity 2 functions : Guards a
 * [Shell facility](#shell-facility)
 * [Customizing record definitions](#customizing-record-definitions)
 
+JSON decoding to Erlang record need the option {mode, record}.
+
 ### Shell facility
 
 Using JSON to Record decoding in Erlang shell is facilitated by the possibility to create a header file with all record definitions discovered in the JSON structure. 
