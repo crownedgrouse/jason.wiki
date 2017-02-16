@@ -8,7 +8,7 @@ Functions to use for decoding :
 * `jason:decode_file/1`
 * `jason:decode_file/2`
 
-`jason:decode/x` functions can accept binary, string and even atom. 
+`jason:decode/x` functions can accept binary, string and even atom data to decode. 
 
 Tip : it is worth noting that using atom in Erlang shell is easier than using string or binary for character escaping . For your mental health, use atoms in the shell !
 ```
