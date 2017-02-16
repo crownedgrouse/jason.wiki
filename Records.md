@@ -93,24 +93,7 @@ There is another advantage to use `argonaut` module arity 2 functions : Guards a
 6> C = '22207878':glossary(A, "invalid value").  % Raise exception on invalid value
 ** exception error: no function clause matching '22207878':glossary(#'22207878'{
                                                                      glossary = 
-                                                                      #'34707836'{
-                                                                       title = "example glossary",
-                                                                       'GlossDiv' = 
-                                                                        #'6257036'{
-                                                                         title = "S",
-                                                                         'GlossList' = 
-                                                                          #'131402670'{
-                                                                           'GlossEntry' = 
-                                                                            #'49933946'{
-                                                                             'ID' = "SGML",'SortAs' = "SGML",
-                                                                             'GlossTerm' = "Standard Generalized Markup Language",
-                                                                             'Acronym' = "SGML",'Abbrev' = "ISO 8879:1986",
-                                                                             'GlossDef' = 
-                                                                              #'111785629'{
-                                                                               para = 
-                                                                                "A meta-markup language, used to create markup languages such as DocBook.",
-                                                                               'GlossSeeAlso' = ["GML","XML"]},
-                                                                             'GlossSee' = "markup"}}}}},
+                                                                      #'34707836'{ ... }},
                                                                     "invalid value") (, line 1)
 7> C = '22207878':glossary(A, #'34707836'{title="A valid glossary title"}).
 #'22207878'{
@@ -128,11 +111,7 @@ There is another advantage to use `argonaut` module arity 2 functions : Guards a
                                     'Abbrev' = [],
                                     'GlossDef' = #'111785629'{para = [],'GlossSeeAlso' = []},
                                     'GlossSee' = []}}}}}
-
-
 ```
-
-
 ## Decoding
 * [Shell facility](#shell-facility)
 * [Customizing record definitions](#customizing-record-definitions)
