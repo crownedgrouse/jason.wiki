@@ -4,7 +4,7 @@
 
 JSON decoding to Erlang binary structure is the default if no `mode` given, but can use the option `{mode, struct}`.
 
-Note : it is only a convention when `mode` is needed in your option argument. Binary struct is returned by default if `mode` value is not `map`,`proplist` or `record`.
+Note : it is only a convention. Binary struct is returned by default if `mode` value is not `map`,`proplist` or `record`.
 So `{mode, whatever}` will return binary struct as well.
 
 ```
