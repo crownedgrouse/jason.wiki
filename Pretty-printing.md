@@ -104,36 +104,63 @@
    }
 }
 ```
-## GNU style
-'gnu'
-```
-{"menu": {
-  "id": "file",
-  "value": "File",
-  "popup": {
-    "menuitem": [
-      {"value": "New", "onclick": "CreateNewDoc()"},
-      {"value": "Open", "onclick": "OpenDoc()"},
-      {"value": "Close", "onclick": "CloseDoc()"}
-    ]
-  }
-}}
-```
-
 ## Whitesmiths' style
 'whitesmiths'
 ```
-{"menu": {
-  "id": "file",
-  "value": "File",
-  "popup": {
-    "menuitem": [
-      {"value": "New", "onclick": "CreateNewDoc()"},
-      {"value": "Open", "onclick": "OpenDoc()"},
-      {"value": "Close", "onclick": "CloseDoc()"}
-    ]
-  }
-}}
+{
+"menu": 
+   {
+   "id": "file",
+   "value": "File",
+   "popup": 
+      {
+      "menuitem": 
+         [
+            {
+            "value": "New",
+            "onclick": "CreateNewDoc()"
+            },
+            {
+            "value": "Open",
+            "onclick": "OpenDoc()"
+            },
+            {
+            "value": "Close",
+            "onclick": "CloseDoc()"
+            }
+         ]
+      }
+   }
+}
+```
+## GNU style
+'gnu'
+```
+{
+   "menu": 
+      {
+         "id": "file",
+         "value": "File",
+         "popup": 
+            {
+               "menuitem": 
+                  [
+                     {
+                        "value": "New", 
+                        "onclick": "CreateNewDoc()"
+                     },
+                     {
+                        "value": "Open", 
+                        "onclick": "OpenDoc()"
+                     },
+                     {
+                        "value": "Close",
+                        "onclick": "CloseDoc()"
+                     }
+                  ]
+           }
+     }
+}
 ```
 ## Hortsmann style
 'hortsmann'
@@ -146,10 +173,12 @@
             [
                 {   "value": "New",
                     "onclick": "CreateNewDoc()"
-                },
+                }
+                ,
                 {   "value": "Open",
                     "onclick": "OpenDoc()"
-                },
+                }
+                ,
                 {   "value": "Close",
                     "onclick": "CloseDoc()"
                 }
