@@ -50,79 +50,60 @@
    }
 }
 ```
-### 'java'
-```
-{"menu": {
-  "id": "file",
-  "value": "File",
-  "popup": {
-    "menuitem": [
-      {"value": "New", "onclick": "CreateNewDoc()"},
-      {"value": "Open", "onclick": "OpenDoc()"},
-      {"value": "Close", "onclick": "CloseDoc()"}
-    ]
-  }
-}}
-```
 ### 'stroustrup'
 ```
-{"menu": {
-  "id": "file",
-  "value": "File",
-  "popup": {
-    "menuitem": [
-      {"value": "New", "onclick": "CreateNewDoc()"},
-      {"value": "Open", "onclick": "OpenDoc()"},
-      {"value": "Close", "onclick": "CloseDoc()"}
-    ]
-  }
-}}
+{
+   "menu": {
+      "id": "file",
+      "value": "File",
+      "popup": {
+         "menuitem": [
+            {
+               "value": "New",
+               "onclick": "CreateNewDoc()"
+            }
+            ,{
+               "value": "Open",
+               "onclick": "OpenDoc()"
+            }
+            ,{
+               "value": "Close", 
+               "onclick": "CloseDoc()"
+            }
+         ]
+      }
+   }
+}
 ```
-### 'linux'
-```
-{"menu": {
-  "id": "file",
-  "value": "File",
-  "popup": {
-    "menuitem": [
-      {"value": "New", "onclick": "CreateNewDoc()"},
-      {"value": "Open", "onclick": "OpenDoc()"},
-      {"value": "Close", "onclick": "CloseDoc()"}
-    ]
-  }
-}}
-```
-### 'knf'
-```
-{"menu": {
-  "id": "file",
-  "value": "File",
-  "popup": {
-    "menuitem": [
-      {"value": "New", "onclick": "CreateNewDoc()"},
-      {"value": "Open", "onclick": "OpenDoc()"},
-      {"value": "Close", "onclick": "CloseDoc()"}
-    ]
-  }
-}}
-```
-
 ## Allman style
 'allman'
 ```
-{"menu": {
-  "id": "file",
-  "value": "File",
-  "popup": {
-    "menuitem": [
-      {"value": "New", "onclick": "CreateNewDoc()"},
-      {"value": "Open", "onclick": "OpenDoc()"},
-      {"value": "Close", "onclick": "CloseDoc()"}
-    ]
-  }
-}}
+{
+   "menu": 
+   {
+      "id": "file",
+      "value": "File",
+      "popup": 
+      {
+         "menuitem": 
+         [
+            {
+               "value": "New",
+               "onclick": "CreateNewDoc()"
+            },
+            {
+               "value": "Open",
+               "onclick": "OpenDoc()"
+            },
+            {
+               "value": "Close",
+               "onclick": "CloseDoc()"
+            }
+         ]
+      }
+   }
+}
 ```
-
 ## GNU style
 'gnu'
 ```
