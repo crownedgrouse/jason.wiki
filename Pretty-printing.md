@@ -2,7 +2,7 @@
 
 ## Kernighan and Ritchie's styles
 ### 'k&r'
-```
+```json
 {
    "menu": {
       "id": "file",
