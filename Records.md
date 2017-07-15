@@ -38,7 +38,7 @@ Argonauts modules are exporting :
 * arity 2 function to modify a key value of record (for each key)
 * new/0 function in order to create a new 'empty' record
 
-```
+```erlang
 1> '22207878':module_info().
 [{module,'22207878'},
  {exports,[{new,0},
@@ -57,7 +57,7 @@ Argonauts modules are exporting :
         125,167>>}]
 ```
 Using `fields/0` and `def/0` on this example show that '22207878' record use only one `glossary` field that must contain a '34707836' record.
-```
+```erlang
 2> '22207878':fields().
 [glossary]
 3> '22207878':def().
@@ -66,7 +66,7 @@ Using `fields/0` and `def/0` on this example show that '22207878' record use onl
 As decoding is done bottom-up by leex/yecc parser, nested objects are cleanly handled.
 Call to `'22207878':new/0` returns a complete nested new record.
 
-```
+```erlang
 4> '22207878':new().
 #'22207878'{
     glossary = 
@@ -87,7 +87,7 @@ Call to `'22207878':new/0` returns a complete nested new record.
 ```
 There is another advantage to use `argonaut` module arity 2 functions : Guards are protecting from affecting invalid values, while basically, Erlang does not protect to affect invalid  data to a record field, even typed in record definition.
 
-```
+```erlang
 5> B = A#'22207878'{glossary= "invalid value"}.  % Hirk !
 #'22207878'{glossary = "invalid value"}
 6> C = '22207878':glossary(A, "invalid value").  % Raise exception on invalid value
@@ -126,7 +126,7 @@ Use option `{to, "/path/to/a/file"}` where the target file MUST be non existing 
 
 Loading this header file with shell helper function `rr/1` let you see the usual record structures.
 
-```
+```erlang
 1> {ok, A} = jason:decode_file("priv/ref1.json",[{mode, record}, {to, "/tmp/records.hrl"}]).
 {ok,{'22207878',{'34707836',"example glossary",
                             {'6257036',"S",
@@ -164,7 +164,7 @@ Loading this header file with shell helper function `rr/1` let you see the usual
 ```
 Nested records can then be accessed without argonaut module functions inside the shell by using usual record Erlang syntax.
 
-```
+```erlang
 4> (A#'22207878'.glossary)#'34707836'.title .
 "example glossary"
 
