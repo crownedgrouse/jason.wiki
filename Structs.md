@@ -7,7 +7,7 @@ JSON decoding to Erlang binary structure is the default if no `mode` given, but 
 Note : it is only a convention. Binary struct is returned by default if `mode` value is not `map`,`proplist` or `record`.
 So `{mode, whatever}` will return binary struct as well.
 
-```
+```erlang
 1> {ok, A} = jason:decode_file("priv/ref1.json",[{mode, struct}]).
 {ok,[{<<"glossary">>,
       [{<<"title">>,<<"example glossary">>},
