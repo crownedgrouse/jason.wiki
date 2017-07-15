@@ -28,7 +28,7 @@
 ```
 
 ### 'otbs'
-```
+```json
 {
    "menu": {
       "id": "file",
@@ -51,7 +51,7 @@
 }
 ```
 ### 'stroustrup'
-```
+```json
 {
    "menu": {
       "id": "file",
@@ -74,10 +74,10 @@
       }
    }
 }
-```
+```json
 ## Allman style
 'allman'
-```
+```json
 {
    "menu": 
    {
@@ -106,7 +106,7 @@
 ```
 ## Whitesmiths' style
 'whitesmiths'
-```
+```json
 {
 "menu": 
    {
@@ -135,7 +135,7 @@
 ```
 ## GNU style
 'gnu'
-```
+```json
 {
    "menu": 
       {
@@ -164,7 +164,7 @@
 ```
 ## Hortsmann style
 'hortsmann'
-```
+```json
 {   "menu": 
     {   "id": "file",
         "value": "File",
@@ -190,7 +190,7 @@
 
 ## Pico style
 'pico'
-```
+```json
 { "menu": 
   { "id": "file",
     "value": "File",
@@ -206,7 +206,7 @@
 
 ## Ratliff style
 'ratliff'
-```
+```json
 {
    "menu": {
       "id": "file",
@@ -233,7 +233,7 @@
 
 ## LISP style
 'lisp'
-```
+```json
 {
    "menu": {
       "id": "file",
