@@ -74,7 +74,7 @@
       }
    }
 }
-```json
+```
 ## Allman style
 'allman'
 ```json
