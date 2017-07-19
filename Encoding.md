@@ -9,9 +9,7 @@ Arity 2 functions accept a property list of `{key, Value}` tuples.
 -------------------------------|---------------------------------------|---------------------------------
 `mode`                         | `struct`, `proplist`, `map`, `record` | `struct` default.
 `indent`                       | `true`, `false`                       | `false` (compact) default. 
-`records`                      | [{RecName, Fields}, ...]              | List of Record definitions
-                                 `RecName :: atom()`                    
-``                               `Fields` :: atomlist()`                
+`records`                      | [{RecName, Fields}, ...] `RecName :: atom()`  `Fields` :: atomlist()`  | List of Record definitions               
 `records`                      | pid()                                 | Extract record info from process (slower)
 
 
