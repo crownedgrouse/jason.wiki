@@ -2,7 +2,7 @@
 
 ## Preamble
 
-`jason` was created initially in order to be able to handle easily Erlang records from and to JSON. 
+`jason` was created initially to handle easily Erlang records from and to JSON. 
 
 Some important things are to be known before using `jason`. Please read carefully below chapters.
 
