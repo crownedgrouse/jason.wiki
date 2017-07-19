@@ -1,10 +1,17 @@
 # Decoding
-Functions to use for decoding : 
+
+## Exported functions
 
 * `jason:decode/1` 
 * `jason:decode/2`
 * `jason:decode_file/1`
 * `jason:decode_file/2`
+
+## Options
+
+## Return value
+
+## Data Input
 
 `jason:decode/x` functions can accept binary, string and even atom data to decode. 
 
