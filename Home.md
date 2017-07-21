@@ -43,7 +43,7 @@ Counterpart of the fact that JSON objects are 'anonymous', i.e without name decl
 
 `jason` decode JSON object by creating dynamically named records based on a portable hash (`phash2`) on keys and value type. 
 
-For instance  `{"k1": 1,"k2": "ab"}` creates a record `{'8056669',1,"ab"}` (i.e `'8056669'#{'k1'=1, 'k2'="ab"}`). Record name is `phash2([{k1, integer},{k2,list}])`.
+For instance  `{"k1": 1,"k2": "ab"}` creates a record `{'8056669',1,"ab"}` (i.e `'8056669'#{'k1'=1, 'k2'="ab"}`). Record name is `phash2([{k1, integer},{k2,list}])` casted to atom.
 
 Note : hash collisions are possibles in theory but very unlikely in real life usage.
 
