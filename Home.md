@@ -33,12 +33,23 @@ There is two ways to do this :
 
 First way is easy by using built-in `record_info(fields, RecordName)`.
 
-Second way is slower, but has interest when many record definition has to be passed to encoding, or when module declaring records is dynamically compiled at runtime and record * list cannot be known before. First way is recommended when possible for obvious performance reason.
+Second way is slower, but has interest when many record definition has to be passed to encoding, or when module declaring records is dynamically compiled at runtime and record list cannot be known before. First way is recommended when possible for obvious performance reason.
 
 Note : Pid() can be any process, and not necessary `self()`, the calling process.
 
 ### Decoding
 
-`jason` decode JSON object
+Counterpart of the fact that JSON objects are 'anonymous', i.e without name declaration, is that we cannot give a meaningful name (first element of tuple) to generated Erlang records, without magic.
+
+`jason` decode JSON object by creating dynamically named records based on a portable hash (`phash2`) on keys and value type. 
+
+For instance  `{"k1": 1,"k2": "ab"}` creates a record `{'8056669',1,"ab"}` (i.e `'8056669'#{'k1'=1, 'k2'="ab"}`). Record name is `phash2([{k1, integer},{k2,list}])`.
+
+Note : hash collisions are possibles in theory but very unlikely in real life usage.
+
+`jason` create for you dynamically compiled module, called with same name than record, to handle easily those records.
+
+Deeply nested JSON object are cleanly handled bottom up, so that each parent record use child record types.
+
 
 
