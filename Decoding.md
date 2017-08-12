@@ -16,6 +16,8 @@ Arity 2 functions accept a property list of `{key, Value}` tuples.
 `return`         | `atom()`      | `tuple`                               | Return mode.
 `to`             | `list()`      | Path to non existing or empty file    | Export Record definitions to file.
 
+See also [Options](https://github.com/crownedgrouse/jason/wiki/Records).
+
 ## Data Input
 
 `jason:decode/x` functions can accept binary, string and even atom data to decode. 
