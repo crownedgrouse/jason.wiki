@@ -17,6 +17,7 @@ Arity 2 functions accept a property list of `{key, Value}` tuples.
 
 ## Return value
 By default, returns Erlang term or exception on error.
+
 Using option `{return, tuple}` let return `{ok, Term}` or `{error, {Line, Reason}}`.
 ```erlang
 1> jason:decode('{"ab": "cd"}').    
