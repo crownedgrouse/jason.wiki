@@ -21,11 +21,11 @@ Arity 2 functions accept a property list of `{key, Value}` tuples.
 Tip : it is worth noting that using atom in Erlang shell is easier than using string or binary for character escaping . For your mental health, use atoms in the shell for short JSON statements !
 ```erlang
 1> jason:decode('["a","b\\""]').              % Atom (but limited to 255 characters !)
-{ok,[<<"a">>,<<"b\"">>]}
+[<<"a">>,<<"b\"">>]
 2> jason:decode(<<"[\"a\",\"b\\\"\"]">>).     % Binary
-{ok,[<<"a">>,<<"b\"">>]}
+[<<"a">>,<<"b\"">>]
 3> jason:decode("[\"a\",\"b\\\"\"]").         % String
-{ok,[<<"a">>,<<"b\"">>]}
+[<<"a">>,<<"b\"">>]
 ```
 
 ## Return value
