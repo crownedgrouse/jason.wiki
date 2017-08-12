@@ -37,6 +37,7 @@ By default, returns Erlang term on success, or throw `{Line, Reason}` exception 
 Using option `{return, tuple}` let return `{ok, Term}` or `{error, {Line, Reason}}`.
 
 ```erlang
+% Success
 1> jason:decode('{"ab": "cd"}').    
 [{<<"ab">>,<<"cd">>}]
 2> jason:decode('{"ab": "cd"}', [{return, tuple}]).
@@ -44,6 +45,7 @@ Using option `{return, tuple}` let return `{ok, Term}` or `{error, {Line, Reason
 ```
 
 ```erlang
+% Error
 1> jason:decode('{"ab": "cd"').
 ** exception throw: {1,"syntax error before end"}
      in function  jason:decode/2 (src/jason.erl, line 211)
