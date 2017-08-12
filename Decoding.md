@@ -50,7 +50,7 @@ Using option `{return, tuple}` let return `{ok, Term}` or `{error, {Line, Reason
 ```
 ### `decode_file` functions
 
-Same than `decode` functions, but POSIX atom error returned on IO errors instead `{Line, Reason}`.
+Same than `decode` functions, but POSIX atom error returned instead `{Line, Reason}` on IO errors.
 
 ```erlang
 1> jason:decode_file("/tmp/notfound").         
