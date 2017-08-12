@@ -10,11 +10,11 @@
 ## Options
 Arity 2 functions accept a property list of `{key, Value}` tuples.
 
-**key**          | **Type**    | **value**                             | **Comment**
------------------|-------------|---------------------------------------|---------------------------------
-`mode`           | atom()      | `struct`, `proplist`, `map`, `record` | Output mode. `struct` default.
-`return`         | atom()      | `tuple`                               | Return option.
-`to`             | list()      | Path to non existing or empty file    | Export Record definitions to file.
+**Key**          | **Type**      | **Value**                             | **Comment**
+-----------------|---------------|---------------------------------------|---------------------------------
+`mode`           | `atom()`      | `struct`, `proplist`, `map`, `record` | Output mode. `struct` default.
+`return`         | `atom()`      | `tuple`                               | Return option.
+`to`             | `list()`      | Path to non existing or empty file    | Export Record definitions to file.
 
 ## Data Input
 
