@@ -43,7 +43,6 @@ Using option `{return, tuple}` let return `{ok, Term}` or `{error, {Line, Reason
 2> jason:decode('{"ab": "cd"}', [{return, tuple}]).
 {ok,[{<<"ab">>,<<"cd">>}]}
 ```
-
 ```erlang
 % Error
 1> jason:decode('{"ab": "cd"').
