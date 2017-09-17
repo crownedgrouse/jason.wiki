@@ -3,6 +3,10 @@
 Disclaimer : this is a snapshot at a given time (2017-09-18). Results may differ depending data or machine used, as well projects updates can increase (or decrease) performances. Each project can provide the rare feature you are seeking. This is not a value judgment. Do your own benchmarks !
 
 ## Encoding
+
+Encoding is as efficient, and sometime better, than other project not using C code.
+In particular, standard deviation is lower.
+
 ```
 6> jason_bench:encode(150000).
 *** Encode (150000)
