@@ -82,6 +82,8 @@ In particular, standard deviation is lower.
 
 ## Decoding
 
+Decoding is slower in magnitude 2 compared to projects not using C code, due to choice of using a two step approach, lexical analyzer (Leex) then LALR-1 parser (Yecc). However this permit powerful bottom up creation of record module helpers for deeply nested JSON structures.
+
 ```
 1> jason_bench:decode(150000).
 *** Decode (150000)
