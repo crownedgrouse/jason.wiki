@@ -8,7 +8,7 @@ Note : it is only a convention. Binary struct is returned by default if `mode` v
 So `{mode, whatever}` will return binary struct as well.
 
 ```erlang
-1> {ok, A} = jason:decode_file("priv/ref1.json",[{mode, struct}]).
+1> {ok, A} = jason:decode_file("priv/ref1.json",[{mode, struct}, {return, tuple}]).
 {ok,[{<<"glossary">>,
       [{<<"title">>,<<"example glossary">>},
        {<<"GlossDiv">>,
