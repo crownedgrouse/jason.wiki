@@ -4,7 +4,7 @@
 JSON decoding to Erlang map need the option `{mode, map}`.
 
 ```erlang
-1> {ok, A} = jason:decode_file("priv/ref1.json",[{mode, map}]).   
+1> {ok, A} = jason:decode_file("priv/ref1.json",[{mode, map}, {return, tuple}]).   
 {ok,#{glossary => #{'GlossDiv' => #{'GlossList' => #{'GlossEntry' => #{'Abbrev' => "ISO 8879:1986",
               'Acronym' => "SGML",
               'GlossDef' => #{'GlossSeeAlso' => ["GML","XML"],
