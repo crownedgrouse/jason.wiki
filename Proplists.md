@@ -4,7 +4,7 @@
 JSON decoding to Erlang proplists need the option `{mode, proplist}`.
 
 ```erlang
-1> {ok, A} = jason:decode_file("priv/ref1.json",[{mode, proplist}]).  
+1> {ok, A} = jason:decode_file("priv/ref1.json",[{mode, proplist}, {return, tuple}]).  
 {ok,[{glossary,[{title,"example glossary"},
                 {'GlossDiv',[{title,"S"},
                              {'GlossList',[{'GlossEntry',[{'ID',"SGML"},
