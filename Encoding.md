@@ -46,6 +46,10 @@ Example :
 "{\"b\": \"b\",\"c\": \"c\"}"
 5> jason:decode(A, [{mode, record}, {records, [{a, [b,c]}]}]). 
 #a{b = "b",c = "c"}
+6> B = jason:decode(A, [{mode,record}]).  
+{'86762006',"b","c"}
+7> '86762006':b(B).
+"b"
 ```
 
 ## Return value
