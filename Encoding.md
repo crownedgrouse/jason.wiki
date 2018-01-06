@@ -33,7 +33,9 @@ Arity 2 functions accept a property list of `{key, Value}` tuples.
 `records`       | `atom()` or `[atom(), ...]`| Module name(s) where record(s) declared    | Extract record info from module(s) (slower)
 
 ## Data input
-Any Erlang term that can be translated to JSON, excluding tuple with more or less than two elements, if no records declared.
+Any Erlang term that can be translated to JSON, excluding : 
+- tuple with more than two elements, if no records declared.
+- tuple with a single element
 
 Example : 
 ```erlang
