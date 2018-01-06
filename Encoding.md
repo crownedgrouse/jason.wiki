@@ -28,6 +28,7 @@ Arity 2 functions accept a property list of `{key, Value}` tuples.
 **Key**         | **Value Type**             | **Value**                                  | **Comment**
 ----------------|----------------------------|--------------------------------------------|---------------------------------
 `mode`          | `atom()`                   | `struct`, `proplist`, `map`, `record`      | `struct` default.
+`return`        | `atom()`                   | `tuple`                                    | Return mode.
 `indent`        | `atom()`                   | `true`, `false`                            | `false` (compact) default. 
 `records`       | `{atom(), [atom(), ...]}`  | `[{RecName, RecFields}, ...]`              | List of Record definitions               
 `records`       | `atom()`   | `[ModName, ...]`   | Extract record info from module(s) (slower)
