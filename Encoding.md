@@ -41,11 +41,11 @@ Example :
 "{\"a\": \"b\"}"
 2> catch  jason:encode([{a,b,c}]).
 {unable_to_encode,a,1}
-3> A = jason:encode({a,"b", "c"}, [{records, [{a, [b,c]}]}]).        
+3> rd(a, {b, c}).
+4> A = jason:encode({a,"b", "c"}, [{records, [{a, [b,c]}]}]).        
 "{\"b\": \"b\",\"c\": \"c\"}"
-4> jason:decode(A, [{mode, record}, {records, [{a, [b,c]}]}]). 
-{a,"b","c"}
-
+5> jason:decode(A, [{mode, record}, {records, [{a, [b,c]}]}]). 
+#a{b = "b",c = "c"}
 ```
 
 ## Return value
