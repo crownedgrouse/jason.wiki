@@ -29,13 +29,17 @@ The problem is to affect the keys (left side) of JSON entries.
 There is two ways to do this : 
 
 1. By passing record's key list as option : `{records, [{RecordName1, [Field1, ...]}, ...]}`
-2. By asking `jason` to extract record info from process abstract code : `{records, Pid()}`
+2. By asking `jason` to extract record info from module(s) abstract code : `{records, [ModName, ...]}`
 
 First way is easy by using built-in `record_info(fields, RecordName)`.
+First way is recommended when possible for obvious performance reason.
 
-Second way is slower, but has interest when many record definition has to be passed to encoding, or when module declaring records is dynamically compiled at runtime and record list cannot be known before. First way is recommended when possible for obvious performance reason.
-
-Note : Pid() can be any process, and not necessary `self()`, the calling process.
+Second way is slower, but is handy when many record definitions has to be passed to encoding. 
+This make the code also easy for records declared locally : 
+```erlang
+jason:encode(Something, [{records, [?MODULE]}]).
+```
+Make sure however that abstract code will be available after compilation. Compile native is not the case...
 
 ### Decoding
 
