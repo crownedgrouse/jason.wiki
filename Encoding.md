@@ -37,18 +37,18 @@ Any Erlang term that can be translated to JSON, excluding tuple with more or les
 
 Example : 
 ```erlang
-1> jason:encode([{a,b}]).
+1> jason:encode([{a,b}]). % Tuple with 2 elements is ok
 "{\"a\": \"b\"}"
-2> catch  jason:encode([{a,b,c}]).
+2> catch  jason:encode([{a, "b", "c"}]).  % Tuple with 3 elements is an error if no records declared
 {unable_to_encode,a,1}
-3> rd(a, {b, c}).
-4> A = jason:encode({a,"b", "c"}, [{records, [{a, [b,c]}]}]).        
+3> rd(a, {b, c}).    % Declare record in shell
+4> A = jason:encode({a, "b", "c"}, [{records, [{a, [b,c]}]}]).  % Tuple with 3 elements with record declaration        
 "{\"b\": \"b\",\"c\": \"c\"}"
-5> jason:decode(A, [{mode, record}, {records, [{a, [b,c]}]}]). 
+5> jason:decode(A, [{mode, record}, {records, [{a, [b,c]}]}]). % Create back a record
 #a{b = "b",c = "c"}
-6> B = jason:decode(A, [{mode,record}]).  
+6> B = jason:decode(A, [{mode,record}]).   % Create ad-hoc (anonymous) record
 {'86762006',"b","c"}
-7> '86762006':b(B).
+7> '86762006':b(B). % Use argonaut module to handle it
 "b"
 ```
 
