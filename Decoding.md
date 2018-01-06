@@ -15,8 +15,12 @@ Arity 2 functions accept a property list of `{key, Value}` tuples.
 `mode`           | `atom()`      | `struct`, `proplist`, `map`, `record` | Output mode. `struct` default.
 `return`         | `atom()`      | `tuple`                               | Return mode.
 `to`             | `list()`      | Path to non existing or empty file    | Export Record definitions to file.
+`records`        | `[{atom(), [atom(), ...]},...]`  | `[{RecName, RecFields}, ...]` | (List of) Record definitions               
+`records`        | `[atom(), ...]` | Module name(s) where record(s) declared    | Extract record info from (list of) module (slower)
 
 See also [Options](https://github.com/crownedgrouse/jason/wiki/Options).
+
+When using `records`, argonaut modules are not created when a match is found between declaration and data.
 
 ## Data Input
 
