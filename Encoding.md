@@ -23,7 +23,7 @@ jason:encode_file(Term, TargetFile, Options) -> ok | {error, Reason}
 ```
 
 ## Options
-Arity 2/3 functions accept a property list of `{key, Value}` tuples.
+Arity 2/3 functions accept a property list of `{key, Value}` tuples as last argument.
 
 **Key**         | **Value Type**             | **Value**                                  | **Comment**
 ----------------|----------------------------|--------------------------------------------|---------------------------------
