@@ -37,11 +37,13 @@ Any Erlang term that can be translated to JSON, excluding tuple with more or les
 
 Example : 
 ```erlang
-1> catch  jason:encode([{a,b,c}]).
+1> jason:encode([{a,b}]).
+"{\"a\": \"b\"}"
+2> catch  jason:encode([{a,b,c}]).
 {unable_to_encode,a,1}
-2> A = jason:encode({a,"b", "c"}, [{records, [{a, [b,c]}]}]).        
+3> A = jason:encode({a,"b", "c"}, [{records, [{a, [b,c]}]}]).        
 "{\"b\": \"b\",\"c\": \"c\"}"
-3> jason:decode(A, [{mode, record}, {records, [{a, [b,c]}]}]). 
+4> jason:decode(A, [{mode, record}, {records, [{a, [b,c]}]}]). 
 {a,"b","c"}
 
 ```
