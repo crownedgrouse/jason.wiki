@@ -2,6 +2,11 @@
 
 ## Exported functions
 
+* `jason:encode/1` 
+* `jason:encode/2`
+* `jason:encode_file/2`
+* `jason:encode_file/3`
+
 ## Options
 Arity 2 functions accept a property list of `{key, Value}` tuples.
 
