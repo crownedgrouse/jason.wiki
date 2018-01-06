@@ -3,21 +3,21 @@
 ## Exported functions
 
 * `jason:encode/1`
-  ```erlang
-   jason:encode(Term) -> string() | no_return()
-  ```
+```erlang
+jason:encode(Term) -> string() | no_return()
+```
 * `jason:encode/2`
-  ```erlang
-   jason:encode(Term, Options) -> string() | no_return() | {ok, string()} | {error, Reason}
-  ```
+```erlang
+jason:encode(Term, Options) -> string() | no_return() | {ok, string()} | {error, Reason}
+```
 * `jason:encode_file/2`
-  ```erlang
-   jason:encode_file(Term, TargetFile) -> ok | {error, Reason}
-  ```
+```erlang
+jason:encode_file(Term, TargetFile) -> ok | {error, Reason}
+```
 * `jason:encode_file/3`
-  ```erlang
-   jason:encode_file(Term, TargetFile, Options) -> ok | {error, Reason}
-  ```
+```erlang
+jason:encode_file(Term, TargetFile, Options) -> ok | {error, Reason}
+```
 
 ## Options
 Arity 2 functions accept a property list of `{key, Value}` tuples.
