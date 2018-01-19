@@ -127,7 +127,7 @@ Use option `{to, "/path/to/a/file"}` where the target file MUST be non existing 
 Loading this header file with shell helper function `rr/1` let you see the usual record structures.
 
 ```erlang
-1> {ok, A} = jason:decode_file("priv/ref1.json",[{mode, record}, {to, "/tmp/records.hrl"}]).
+1> {ok, A} = jason:decode_file("priv/ref1.json",[{mode, record}, {to, "/tmp/records.hrl"}, {return, tuple}]).
 {ok,{'22207878',{'34707836',"example glossary",
                             {'6257036',"S",
                                        {'131402670',{'49933946',"SGML","SGML",
