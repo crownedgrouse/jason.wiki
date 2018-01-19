@@ -1,6 +1,8 @@
-# Encode and Decode records at runtime
+# Examples
 
-# convert JSON object to record specification
+## Encode and Decode records at runtime
+
+## Convert JSON object to record specification
 
 Create a record definition file from a JSON sample : 
 
@@ -49,4 +51,4 @@ ok
 ```
 
 
-# JSON to records translation when source is not stable
+## JSON to records translation when source is not stable
