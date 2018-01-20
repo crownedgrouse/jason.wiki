@@ -83,10 +83,11 @@ Use of `jason` and some coding precaution solve this problem :
 
 test(File) -> A = jason:decode_file(File, [{mode, record}]),
               lists:foreach(fun(R) -> Argonaut = element(1, R), 
-                                      io:format("~w ~s~n", [Argonaut:temperature(R), Argonaut:unit(R)]) 
+                                      io:format("~w ~s~n", [Argonaut:temperature(R), 
+                                                            Argonaut:unit(R)]) 
                             end, A).
 ```
-But what if JSON change,  by adding a new field in records ? Nothing.
+But what if JSON change, by adding a new field in records ? Nothing.
 
 weather1.json
 ```JSON
@@ -122,5 +123,7 @@ ok
 13.6 celcius
 12.3 celcius
 ok
-
 ```
+Jason create an argonaut module for each new JSON structure, and this argonaut module can be used dynamically in the code.
+Obviously, other precautions can be done by checking if `temperature/1` function is existing in argonaut module.
+If not the case, mean that JSON source is invalid or changed too much...
