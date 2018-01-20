@@ -52,3 +52,75 @@ ok
 
 
 ## JSON to records translation when source is not stable
+
+Let use a JSON source giving temperature of some cities, coming from third party, from an HTTP API for instance : 
+
+weather.json
+```JSON
+[
+ { "city" : "Paris" ,
+   "temperature" : 15.6,
+   "unit" : celcius
+ },
+ { "city" : "Berlin" ,
+   "temperature" : 13.6 ,
+   "unit" : celcius
+ },
+ { "city" : "London" ,
+   "temperature" : 12.3 ,
+   "unit" : celcius
+ }
+]
+```
+This API is announced to be possibly changing, by adding some other informations.
+Using records in Erlang would be a problem if those ones have to be declared in code.
+Use of `jason` and some coding precaution solve this problem : 
+
+```erlang
+-module(test).
+
+-export([test/1]).
+
+test(File) -> A = jason:decode_file(File, [{mode, record}]),
+              lists:foreach(fun(R) -> Argonaut = element(1, R), 
+                                      io:format("~w ~s~n", [Argonaut:temperature(R), Argonaut:unit(R)]) 
+                            end, A).
+```
+But what if JSON change,  by adding a new field in records ? Nothing.
+
+weather1.json
+```JSON
+[
+ { "city" : "Paris" ,
+   "temperature" : 15.6,
+   "unit" : celcius,
+   "EEC" : true 
+ },
+ { "city" : "Berlin" ,
+   "temperature" : 13.6 ,
+   "unit" : celcius,
+   "EEC" : true 
+ },
+ { "city" : "London" ,
+   "temperature" : 12.3 ,
+   "unit" : celcius,
+   "EEC" : false
+ }
+]
+```
+
+```erlang
+1> c(test).
+{ok,test}
+2> test:test("/tmp/weather.json").
+15.6 celcius
+13.6 celcius
+12.3 celcius
+ok
+3> test:test("/tmp/weather1.json").
+15.6 celcius
+13.6 celcius
+12.3 celcius
+ok
+
+```
