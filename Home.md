@@ -14,9 +14,9 @@ So what makes `jason` usefull for me, then ?
 * `jason`'s bias is to be able to [encode and decode records at runtime](https://github.com/crownedgrouse/jason/wiki/Records),
 without any code manipulation at compile time.
 This make `jason` easy to use, with a minimal footprint in your own source code.
-* `jason` let you easily convert [JSON object to record](https://github.com/crownedgrouse/jason/wiki/Records) specification, and create for
-you ad-hoc modules to handle records. Even with deeply nested JSON objects.
-* `jason` allow you to use [JSON to records](https://github.com/crownedgrouse/jason/wiki/Records) translation even if the JSON source is not stable and JSON object can change without any warning. This is particulary interesting when JSON source is coming from third party.
+* `jason` let you easily convert [JSON object to record specification](https://github.com/crownedgrouse/jason/wiki/Examples#convert-json-object-to-record-specification), and create for
+you ad-hoc modules to handle records. Even wi th deeply nested JSON objects.
+* `jason` allow you to use [JSON to records translation when source is not stable](https://github.com/crownedgrouse/jason/wiki/Examples#json-to-records-translation-when-source-is-not-stable) and JSON object can change without any warning. This is particulary interesting when JSON source is coming from third party.
 * Float are converted with automatic precision without need to set a precision depth.
 * [Pretty printing](https://github.com/crownedgrouse/jason/wiki/Pretty-printing) JSON in several indentation format is another rare feature that `jason` gives you, among others.
 * Only very few options to be user friendly.
