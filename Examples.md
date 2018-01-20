@@ -60,15 +60,15 @@ weather.json
 [
  { "city" : "Paris" ,
    "temperature" : 15.6,
-   "unit" : celcius
+   "unit" : "celcius"
  },
  { "city" : "Berlin" ,
    "temperature" : 13.6 ,
-   "unit" : celcius
+   "unit" : "celcius"
  },
  { "city" : "London" ,
    "temperature" : 12.3 ,
-   "unit" : celcius
+   "unit" : "celcius"
  }
 ]
 ```
@@ -94,17 +94,17 @@ weather1.json
 [
  { "city" : "Paris" ,
    "temperature" : 15.6,
-   "unit" : celcius,
+   "unit" : "celcius",
    "EEC" : true 
  },
  { "city" : "Berlin" ,
    "temperature" : 13.6 ,
-   "unit" : celcius,
+   "unit" : "celcius",
    "EEC" : true 
  },
  { "city" : "London" ,
    "temperature" : 12.3 ,
-   "unit" : celcius,
+   "unit" : "celcius",
    "EEC" : false
  }
 ]
