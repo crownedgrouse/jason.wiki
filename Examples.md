@@ -1,7 +1,5 @@
 # Examples
 
-## Encode and Decode records at runtime
-
 ## Convert JSON object to record specification
 
 Create a record definition file from a JSON sample : 
