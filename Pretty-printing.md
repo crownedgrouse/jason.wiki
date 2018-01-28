@@ -133,35 +133,7 @@
    }
 }
 ```
-## GNU style
-'gnu'
-```json
-{
-   "menu": 
-      {
-         "id": "file",
-         "value": "File",
-         "popup": 
-            {
-               "menuitem": 
-                  [
-                     {
-                        "value": "New", 
-                        "onclick": "CreateNewDoc()"
-                     },
-                     {
-                        "value": "Open", 
-                        "onclick": "OpenDoc()"
-                     },
-                     {
-                        "value": "Close",
-                        "onclick": "CloseDoc()"
-                     }
-                  ]
-           }
-     }
-}
-```
+
 ## Hortsmann style
 'hortsmann'
 ```json
@@ -249,4 +221,34 @@
             {
                "value": "Close",
                "onclick": "CloseDoc()"}]}}}
+```
+
+## GNU style (not available for now)
+'gnu'
+```json
+{
+   "menu": 
+      {
+         "id": "file",
+         "value": "File",
+         "popup": 
+            {
+               "menuitem": 
+                  [
+                     {
+                        "value": "New", 
+                        "onclick": "CreateNewDoc()"
+                     },
+                     {
+                        "value": "Open", 
+                        "onclick": "OpenDoc()"
+                     },
+                     {
+                        "value": "Close",
+                        "onclick": "CloseDoc()"
+                     }
+                  ]
+           }
+     }
+}
 ```
