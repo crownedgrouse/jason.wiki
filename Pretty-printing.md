@@ -1,10 +1,22 @@
 # Pretty printing
 `jason:pp/1` use default options.
+```erlang
+jason:pp(Json) -> string() | no_return()
+```
 
 `jason:pp/2` with options : 
  - `{style, Style}` where Style is an atom (see valid values below). 'k&r' by default.
  - `{nl, NL}` where NL is the newline character(s). "\n" by default.
  - `{tab, Tab}` where Tab is the tabulation character(s). "   " (three blanks) by default.
+
+```erlang
+jason:pp(Json, Options) -> string() | no_return()
+```
+Error handling : 
+```erlang
+catch jason:pp(A,[{style, unknown}]).
+unknow_style
+```
 
 ## Kernighan and Ritchie's styles
 ### 'k&r'
