@@ -47,6 +47,7 @@ Compile and test module :
 "Standard Generalized Markup Language"
 ok
 ```
+
 ### Renaming record definition
 
 Dynamic names of argonaut modules are hard to remember. If JSON structure is stable, we can rename records for simpler names and tell jason to use thoses. But be aware that jason won't create argonaut helper modules in such case.
