@@ -51,7 +51,41 @@ ok
 
 Dynamic name of argonaut modules are hard to remember. If JSON structure is stable, we can rename records for simpler names and tell jason to use thoses.
 
-First let's rename records in record definition (using dummy a,b,c,etc.. names for this example, but meaningful names can be used obviously)
+First let's rename records in record definition (using dummy a,b,c,etc.. names for this example, but meaningful names can be used obviously).
+
+```erlang
+-record('f', {para  = []  :: list(), 'GlossSeeAlso'  = []  :: list()}).
+-record('e', {'ID'  = []  :: list(), 'SortAs'  = []  :: list(), 'GlossTerm'  = []  :: list(), 'Acronym'  = []  :: list(), 'Abbrev'  = []  :: list(), 'GlossDef'  = #'f'{}, 'GlossSee'  = []  :: list()}).
+-record('d', {'GlossEntry'  = #'e'{}}).
+-record('c', {title  = []  :: list(), 'GlossList'  = #'d'{}}).
+-record('b', {title  = []  :: list(), 'GlossDiv'  = #'c'{}}).
+-record('a', {glossary  = #'b'{}}).
+
+```
+Then let's modify our test module : 
+
+```erlang
+-module(test).
+
+-include("/tmp/records.hrl").
+
+-export([test/1]).
+
+test(File) -> 
+              A = jason:decode_file(File, [{mode, record}, {records, [?MODULE ]}]),
+              io:format("~p~n", [A#'a'.glossary#'b'.'GlossDiv'#'c'.'GlossList'#'d'.'GlossEntry'#'e'.'GlossTerm']).
+```
+
+NOTE: As we ask jason to extract records declaration from `test` module abstract code, option `debug_info` is given to compiler hereafter. Please ensure it will be the case in your usual compilation process (normally yes with usual build tools).
+
+```erlang
+1> c(test,[debug_info]).
+{ok,test}
+2> test:test("priv/ex1.json").
+"Standard Generalized Markup Language"
+ok
+
+```
 
 ## JSON to records translation when source is not stable
 
