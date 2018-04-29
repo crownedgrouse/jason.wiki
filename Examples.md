@@ -47,7 +47,6 @@ Compile and test module :
 "Standard Generalized Markup Language"
 ok
 ```
-
 ### Renaming record definition
 
 Dynamic names of argonaut modules are hard to remember. If JSON structure is stable, we can rename records for simpler names and tell jason to use thoses. But be aware that jason won't create argonaut helper modules in such case.
@@ -61,11 +60,11 @@ First let's rename records in record definition (using dummy a,b,c,etc.. names f
 -record('c', {title  = []  :: list(), 'GlossList'  = #'d'{}}).
 -record('b', {title  = []  :: list(), 'GlossDiv'  = #'c'{}}).
 -record('a', {glossary  = #'b'{}}).
+```
 
 ### Using module record definitions
 
-```
-Then let's modify our test module : 
+Then let's modify our test module in order to use our private record definition from module itself : 
 
 ```erlang
 -module(test).
