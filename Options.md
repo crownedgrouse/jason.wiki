@@ -1,7 +1,0 @@
-# Options
-
-## `mode`
-
-## `indent`
-
-## `records`
