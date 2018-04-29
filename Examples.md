@@ -61,6 +61,7 @@ First let's rename records in record definition (using dummy a,b,c,etc.. names f
 -record('b', {title  = []  :: list(), 'GlossDiv'  = #'c'{}}).
 -record('a', {glossary  = #'b'{}}).
 
+### Using module record definitions
 ```
 Then let's modify our test module : 
 
