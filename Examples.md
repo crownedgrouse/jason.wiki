@@ -49,9 +49,9 @@ ok
 ```
 ### Renaming record definition
 
-Dynamic name of argonaut modules are hard to remember. If JSON structure is stable, we can rename records for simpler names and tell jason to use thoses.
+Dynamic name of argonaut modules are hard to remember. If JSON structure is stable, we can rename records for simpler names and tell jason to use thoses. But be aware that jason won't create argonaut helper modules in such case.
 
-First let's rename records in record definition (using dummy a,b,c,etc.. names for this example, but meaningful names can be used obviously).
+First let's rename records in record definition (using dummy a,b,c,etc.. names for this example, but meaningful names can be used obviously). Note that argonaut opaque types need to be removed from declaration, as no argonaut modules will be created. Jason will only trust your record declaration.
 
 ```erlang
 -record('f', {para  = []  :: list(), 'GlossSeeAlso'  = []  :: list()}).
