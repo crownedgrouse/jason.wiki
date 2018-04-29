@@ -196,5 +196,5 @@ Nested records can then be accessed without argonaut module functions inside the
 Once a .hrl file written to disk, you can easily use it for your own : 
 * include it in your own modules' code
 * modify it to set your own default values (default are : string = "", integer = 0, float = 0.0 and literal = null)
-* give a more human readable name to record instead of hash atoms. See (example)[https://github.com/crownedgrouse/jason/wiki/Examples#renaming-record-definition].
+* give a more human readable name to record instead of hash atoms. See [example](https://github.com/crownedgrouse/jason/wiki/Examples#renaming-record-definition).
  
