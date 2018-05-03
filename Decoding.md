@@ -8,7 +8,7 @@ jason:decode(binary() | list() | atom()) -> term() | no_return()
 ```
 * `jason:decode/2`
 ```erlang
-jason:decode(binary() | list() | atom()) -> term() | no_return() | {ok, Term} | {error, Reason}
+jason:decode(binary() | list() | atom(), Options) -> term() | no_return() | {ok, Term} | {error, Reason}
 ```
 * `jason:decode_file/1`
 * `jason:decode_file/2`
