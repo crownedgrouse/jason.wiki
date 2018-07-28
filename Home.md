@@ -27,13 +27,13 @@ Some important things are to be known before using `jason`. Please read carefull
 
 ### Keys
 Keys, if no `mode` is set, or if `{mode, struct}` is used, are utf8 binaries.
-For all other modes, keys will be converted to atoms. 
+For all other modes, unless option `{binary, k}` or `{binary, kv}` is set, keys will be converted to atoms. 
 
 However, if key length is more than 255 characters, or containing utf8 characters and local Erlang release < 20.0,  key will be converted to binary. This will not be possible for `{mode, record}` for which key must be atoms, and will raise an error in such case. This case should be rare fortunately.
 
 ### Values
 Values, if no `mode` is set, or if `{mode, struct}` is used are utf8 binaries.
-For all other modes, values will be converted to string if printable, otherwise kept in utf8 binary.
+For all other modes, unless option `{binary, v}` or `{binary, kv}` is set, values will be converted to string if printable, otherwise kept in utf8 binary.
 
 ## Records
 
@@ -73,6 +73,9 @@ Note : hash collision is possible in theory but very unlikely in real life usage
 `jason` create for you dynamically compiled module, called with same name than record, to handle easily those records.
 
 Deeply nested JSON object are cleanly handled bottom up, so that each parent record use child record types.
+
+Note : using option `{binary, v}` or `{binary, kv}` will create a module with a different hash than without option,
+       and also a different record definition (value is expected to be binary and not list).
 
 
 
