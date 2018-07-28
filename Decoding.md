@@ -54,6 +54,13 @@ Using option `{return, tuple}` let return `{ok, Term}` or `{error, {Line, Reason
 [{<<"ab">>,<<"cd">>}]
 2> jason:decode('{"ab": "cd"}', [{return, tuple}]).
 {ok,[{<<"ab">>,<<"cd">>}]}
+3> jason:decode('{"ab": "cd"}', [{return, tuple}, {mode, map}, {binary, k}]).
+{ok,#{<<"ab">> => "cd"}}
+4> jason:decode('{"ab": "cd"}', [{return, tuple}, {mode, map}, {binary, v}]).
+{ok,#{ab => <<"cd">>}}
+5> jason:decode('{"ab": "cd"}', [{return, tuple}, {mode, map}, {binary, kv}]).
+{ok,#{<<"ab">> => <<"cd">>}}
+
 ```
 ```erlang
 % Error
