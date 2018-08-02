@@ -1,6 +1,6 @@
 # Benchmark
 
-Disclaimer : this is a snapshot at a given time (2017-09-18). Results may differ depending data or machine used, as well projects updates can increase (or decrease) performances. Each project can provide the rare feature you are seeking. This is not a value judgment. Do your own benchmarks !
+Disclaimer : this is a snapshot at a given time (2018-08-03). Results may differ depending data or machine used, as well projects updates can increase (or decrease) performances. Each project can provide the rare feature you are seeking. This is not a value judgment. Do your own benchmarks !
 
 ## Encoding
 
