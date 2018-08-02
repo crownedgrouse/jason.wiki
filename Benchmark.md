@@ -8,76 +8,74 @@ Encoding is as efficient, and sometime better, than other project not using C co
 In particular, standard deviation is lower.
 
 ```
-6> jason_bench:encode(150000).
+2> jason_bench:encode(150000).
 *** Encode (150000)
                 Range (mics)    Median (mics)   Average (mics)  Data
                                                                 [{<<"abc">>,
                                                                   <<"def">>}]
-      jason          1 - 9167            2                2   
+      jason          1 - 306             1                1   
       jiffy                                                     N/A
-      jsone          1 - 902             2                2   
-      jsonx          0 - 1395            1                1   
-        jsx          3 - 905             6                6   
+      jsone          1 - 2404            1                2   
+      jsonx          0 - 2086            1                1   
+        jsx          3 - 2369            3                3   
 
                                                                 {[{<<"abc">>,
                                                                    <<"def">>}]}
-      jason          1 - 2774            1                2   
-      jiffy          1 - 1240            1                2   
-      jsone          1 - 12607           2                2   
-      jsonx          0 - 1843            1                1   
+      jason          1 - 526             1                1   
+      jiffy          1 - 692             1                1   
+      jsone          1 - 704             1                1   
+      jsonx          0 - 2016            0                1   
         jsx                                                     N/A
 
                                                                 [{abc,
                                                                   <<"def">>}]
-      jason          1 - 2629            1                1   
+      jason          1 - 456             1                1   
       jiffy                                                     N/A
-      jsone          1 - 3426            2                2   
-      jsonx          0 - 12695           1                1   
-        jsx          3 - 6975            5                5   
+      jsone          1 - 685             1                2   
+      jsonx          0 - 2072            1                1   
+        jsx          3 - 652             3                3   
 
                                                                 [1,2,3,4,5]
-      jason          1 - 866             2                2   
-      jiffy          2 - 792             2                3   
-      jsone          1 - 1156            3                3   
-      jsonx          1 - 2273            1                2   
-        jsx          3 - 11257           6                6   
+      jason          1 - 521             1                1   
+      jiffy          2 - 695             2                2   
+      jsone          1 - 1548            1                2   
+      jsonx          1 - 3702            1                1   
+        jsx          3 - 2601            4                4   
 
                                                                 ["a","b","c",
                                                                  "d"]
-      jason          1 - 625             1                2   
-      jiffy          3 - 813             3                5   
-      jsone          2 - 2565            4                4   
-      jsonx          1 - 1920            2                2   
-        jsx          6 - 2008           10               10   
+      jason          1 - 351             1                1   
+      jiffy          3 - 680             3                3   
+      jsone          2 - 553             2                2   
+      jsonx          1 - 1375            1                1   
+        jsx          6 - 362             7                7   
 
                                                                 [1,1.2345,
                                                                  <<"a">>]
-      jason          2 - 2915            3                4   
-      jiffy          2 - 843             2                3   
-      jsone          2 - 12975           3                3   
-      jsonx          1 - 126             1                2   
-        jsx          9 - 10236          14               16   
+      jason          3 - 626             3                3   
+      jiffy          2 - 773             2                2   
+      jsone          2 - 2023            2                2   
+      jsonx          1 - 2539            1                1   
+        jsx         10 - 630            11               11   
 
                                                                 #{<<"abc">> =>
                                                                       <<"def">>}
-      jason          1 - 2625            1                2   
-      jiffy          1 - 852             2                3   
-      jsone          1 - 1376            2                2   
-      jsonx          0 - 4825            2                2   
-        jsx          3 - 8177            6                6   
+      jason          1 - 518             1                1   
+      jiffy          1 - 789             1                1   
+      jsone          1 - 2183            1                2   
+      jsonx          0 - 566             1                1   
+        jsx          3 - 586             3                4   
 
                                                                 [1,2.3,true,
                                                                  false,null,
                                                                  atom,
                                                                  <<"string">>,
                                                                  []]
-      jason          4 - 617             7                7   
-      jiffy          3 - 713             3                4   
-      jsone          4 - 11233           7                7   
-      jsonx          1 - 1038            3                3   
-        jsx         13 - 9799           25               23   
-
-
+      jason          4 - 383             5                5   
+      jiffy          3 - 607             3                3   
+      jsone          4 - 398             4                4   
+      jsonx          1 - 689             2                2   
+        jsx         13 - 1471           14               15 
 ```
 
 ## Decoding
