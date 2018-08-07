@@ -143,8 +143,31 @@ Modules have to be dumped in a directory in path known by emulator for automatic
 Note : if `jason_adhoc` is empty (the case if `jason:dump/x` is called from another Pid than the one which creates modules), `jason` will search all argonaut modules in the whole system. If not, `jason` will check that modules listed in `jason_adhoc` are really argonaut ones.
 
 ```erlang
-5> jason:dump("/tmp/mymodules/"). % Only for testing as /tmp/ is not a safe directory (emptied at reboot)
+5> jason:dump("/tmp/dump/"). % Only for testing as /tmp/ is not a safe directory (emptied at reboot)
 ok
+```
+Note : Modules will be moved in usual OTP directory structure under root directory given.
+```bash
+$> tree /tmp/dump
+/tmp/dump
+├── A
+│   └── ebin
+│       └── A.beam
+├── B
+│   └── ebin
+│       └── B.beam
+├── C
+│   └── ebin
+│       └── C.beam
+├── D
+│   └── ebin
+│       └── D.beam
+├── E
+│   └── ebin
+│       └── E.beam
+└── F
+    └── ebin
+        └── F.beam
 ```
 
 ## JSON to records translation when source is not stable
