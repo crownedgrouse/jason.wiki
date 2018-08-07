@@ -140,6 +140,8 @@ We can decide (or not) to dump them on disk. This to avoid any module creation t
 Either by asking to dump all modules (recommended) with `jason:dump/1` or individual modules with `jason:dump/2`.
 Modules have to be dumped in a directory in path known by emulator for automatic loading, as any other Erlang module.
 
+Important : Only argonaut modules from `aliases` options can be dumped, all other dynamic argonaut modules cannot.
+
 Note : if `jason_adhoc` is empty (the case if `jason:dump/x` is called from another Pid than the one which creates modules), `jason` will search all argonaut modules in the whole system. If not, `jason` will check that modules listed in `jason_adhoc` are really argonaut ones.
 
 ```erlang
