@@ -25,8 +25,10 @@ Arity 2 functions accept a property list of `{key, Value}` tuples.
 `records`        | `[{atom(), [atom(), ...]},...]`  | `[{RecName, RecFields}, ...]` | (List of) Record definitions               
 `records`        | `[atom(), ...]` | Module name(s) where record(s) declared    | Extract record info from (list of) module (slower)
 `binary`         | `atom()`      | `k`, `v`, `kv`                        | Return respectively keys, values or both as binary
+`aliases`        | See `records` | See `records`                         | Same than `records` but (dumpable) argonaut modules will be created
 
-When using `records`, argonaut modules are not created when a match is found between declaration and data.
+When using `records`, argonaut modules are not created when a match is found between declaration and data. 
+When using `aliases` instead, the argonaut modules helpers will be created and can be dumped on disk also.
 
 ## Data Input
 
