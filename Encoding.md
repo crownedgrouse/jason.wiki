@@ -53,6 +53,13 @@ Example :
 {'86762006',"b","c"}
 7> '86762006':b(B). % Use argonaut module to handle it
 "b"
+8> C = "{\"b\": 1.0, \"c\": \"test\"}".
+"{\"b\": 1.0, \"c\": \"test\"}"
+9> jason:decode(C, [{mode, record}, {aliases, [{a, [b,c]}]}]).
+{a,1.0,"test"}
+10> a:def().
+"-record(a, {b  = 0.0  :: float(), c  = []  :: list()})."
+
 ```
 
 ## Return value
