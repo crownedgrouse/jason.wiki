@@ -16,7 +16,7 @@ As it is a gen_statem keeping the offset of reading, several workers can do safe
 
 ## JSON document structure importance
 
-If a huge JSON document starts with a start of array `[`, no valid term can be parsed until a balanced end of array `]`. This would result in a complete reading of the whole file until a term can be returned, and so streaming becomes useless. In order to avoid this issue, `jason` will store this context, and try to parse JSON elements inside this first level array, until a end of array token.
+If a huge JSON document starts with a start of array `[`, no valid term can be parsed until a balanced end of array `]`. This would result in a complete reading of the whole file until a term can be returned, and so streaming becomes useless. To avoid this issue, `jason` will store this context, and try to parse JSON elements inside this first level array, until a end of array token.
 
 In order to warn the caller of this decision, atom 'array_start' is returned at first, and 'array_stop' when array elements totally parsed. If several workers are used, each one will be aware of this context, as `jason` will track first call of any worker.
 
