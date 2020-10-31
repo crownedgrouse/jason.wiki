@@ -2,6 +2,8 @@
 
 Disclaimer : this is a snapshot at a given time (2020-10-30). Results may differ depending data or machine used, as well projects updates can increase (or decrease) performances. Each project can provide the rare feature you are seeking. This is not a value judgment. Do your own benchmarks !
 
+Below benchmark was done with Erlang/OTP 23.1 on a x86_64 GNU/Linux Laptop.
+
 ## Encoding
 
 Encoding is as efficient, and sometime better, than other project not using C code.
