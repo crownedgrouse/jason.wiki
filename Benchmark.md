@@ -85,68 +85,69 @@ In particular, standard deviation is lower in most case.
 Decoding is slower in magnitude 1.5 (using option `{binary, kv}`) compared to projects not using C code, due to choice of using a two step approach, lexical analyzer (Leex) then LALR-1 parser (Yecc). However this permit powerful bottom up creation of record module helpers for deeply nested JSON structures.
 
 ```
+1> jason_bench:decode(150000)
 *** Decode (150000)
                 Range (mics)    Median (mics)   Average (mics)  Data
                                                                 <<"{\"abc\": \"def\"}">>
-      jason          3 - 4624            7                9   
-      jiffy          0 - 2543            1                2   
-      jsone          0 - 1462            1                1   
-      jsonx          0 - 996             1                1   
-        jsx          1 - 2506            4                4   
+      jason          3 - 887             7                8   
+      jiffy          0 - 1507            1                2   
+      jsone          0 - 779             1                1   
+      jsonx          0 - 1197            1                1   
+        jsx          1 - 853             4                4   
 
                                                                 <<"[1, 2, 3, 4]">>
-      jason          3 - 932            14               14   
-      jiffy          0 - 2035            2                3   
-      jsone          0 - 1114            1                1   
-      jsonx          0 - 202             1                1   
-        jsx          1 - 1364            4                4   
+      jason          3 - 809            14               14   
+      jiffy          0 - 2187            2                3   
+      jsone          0 - 884             1                1   
+      jsonx          0 - 147             1                1   
+        jsx          1 - 2478            4                4   
 
                                                                 <<"[1, 2.345, \"abc\"]">>
-      jason          5 - 1364            8               10   
-      jiffy          0 - 2703            3                3   
-      jsone          0 - 1367            2                2   
-      jsonx          0 - 933             1                1   
-        jsx          1 - 895             4                4   
+      jason          5 - 1315            8               10   
+      jiffy          0 - 2460            3                3   
+      jsone          0 - 2419            2                2   
+      jsonx          0 - 957             1                1   
+        jsx          1 - 928             4                4   
 
                                                                 <<"{\"abc\" : { \"def\" : [1, 2.345, \"abc\"]} }">>
-      jason          8 - 1405           11               12   
-      jiffy          1 - 1728            4                4   
-      jsone          1 - 1808            4                4   
-      jsonx          0 - 956             1                1   
-        jsx          3 - 1323            7                8   
+      jason          8 - 1370           11               12   
+      jiffy          1 - 1995            4                4   
+      jsone          1 - 1333            4                4   
+      jsonx          0 - 1327            1                2   
+        jsx          3 - 1309            7                8   
 
                                                                 File "ex1.json"
-      jason         44 - 2542           57               59   
-      jiffy          3 - 895             7                7   
-      jsone         11 - 1063           14               15   
-      jsonx          1 - 356             4                5   
-        jsx         21 - 1361           24               26   
+      jason         44 - 2485           57               59   
+      jiffy          3 - 937             7                7   
+      jsone         11 - 1114           14               15   
+      jsonx          1 - 339             4                4   
+        jsx         21 - 1405           25               25   
 
                                                                 File "ex2.json"
-      jason         26 - 1510           38               39   
-      jiffy          1 - 1499            4                4   
-      jsone          6 - 1357            9               10   
-      jsonx          1 - 794             4                4   
-        jsx         13 - 1030           16               17   
+      jason         27 - 2506           39               39   
+      jiffy          1 - 1507            4                5   
+      jsone          6 - 1313            9               10   
+      jsonx          1 - 795             4                4   
+        jsx         13 - 1204           16               17   
 
                                                                 File "ex3.json"
-      jason         55 - 957            66               72   
-      jiffy          5 - 980             8                8   
-      jsone         14 - 1614           18               19   
-      jsonx          3 - 844            14               13   
-        jsx         28 - 1412           39               39   
+      jason         55 - 958            66               71   
+      jiffy          4 - 914             8                8   
+      jsone         15 - 1589           18               19   
+      jsonx          3 - 892            14               13   
+        jsx         28 - 1204           39               39   
 
                                                                 File "ex4.json"
-      jason        280 - 4243          347              350   
-      jiffy         20 - 557            22               24   
-      jsone         76 - 1817           88               90   
-      jsonx         13 - 364            17               17   
-        jsx        141 - 2060          153              157   
+      jason        282 - 3531          347              350   
+      jiffy         19 - 387            22               24   
+      jsone         77 - 1924           90               91   
+      jsonx         14 - 513            17               17   
+        jsx        143 - 1990          156              157   
 
                                                                 File "ex5.json"
-      jason         89 - 2602          109              115   
-      jiffy          8 - 1065           12               12   
-      jsone         22 - 1370           26               27   
-      jsonx          4 - 1305            7                8   
-        jsx         44 - 890            52               53 
+      jason         89 - 494           110              115   
+      jiffy          9 - 1016           12               12   
+      jsone         22 - 1343           26               27   
+      jsonx          5 - 1376            7                8   
+        jsx         44 - 866            52               53
 ```
