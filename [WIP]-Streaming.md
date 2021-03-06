@@ -10,7 +10,7 @@
 `jason` do not do assumptions on how the stream should be configured, so it is up to you to `file:open/2` (or something equivalent) with the required options and give the io_pid() to `jason`. 
 An unique reference will be returned at first call with this PID. This unique reference, hereafter called ref(), is a global identifier of a gen_statem process. This permit several workers, eventually on different nodes, to receive decoded chunks of the JSON document by using this ref().
 
-Each subsequent calls with this ref() will read a chunk of the document (by default 1024 bytes, but can be changed), and tokenize data, then try to parse the tokens, with possible tokens from precedent readings, until a valid term is found. If a valid Erlang term is found, it will return tuple `{sofar, Term}` to caller, otherwise simply atom 'sofar', until end of document. If the end of the document is reached, atom 'end' will be returned to caller.
+Each subsequent calls with this ref() will read a chunk of the document (by default 1024 bytes, but can be changed), and tokenize data, then try to parse the tokens, with possible tokens from precedent readings, until a valid term is found. If a valid Erlang term is found, it will return tuple `{sofar, N, Term}` to caller (where N is sequence number of Term sent), otherwise simply atom 'sofar', until end of document. If the end of the document is reached, atom 'end' will be returned to caller.
 
 As it is a gen_statem keeping the offset of reading, several workers can do safe parallel calls.
 
