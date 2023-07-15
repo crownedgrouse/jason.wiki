@@ -35,7 +35,7 @@ However, if key length is more than 255 characters, or containing utf8 character
 Values, if no `mode` is set, or if `{mode, struct}` is used are utf8 binaries.
 For all other modes, unless option `{binary, v}` or `{binary, kv}` is set, values will be converted to string if printable, otherwise kept in utf8 binary.
 
-:warning: It is **strongly discouraged** to use `{binary, v}` or `{binary, kv}` with `{mode, record}` as it can result in `badarg` errors, especially with nested records where `v` part is a record and obviously not a binary.
+:warning: It is **strongly discouraged** to use `{binary, v}` or `{binary, kv}` with `{mode, record}` as it can result in `badarg` errors, especially with nested records where `v` part is a record and not convertible to binary.
 
 ## Records
 
