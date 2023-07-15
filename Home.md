@@ -35,6 +35,8 @@ However, if key length is more than 255 characters, or containing utf8 character
 Values, if no `mode` is set, or if `{mode, struct}` is used are utf8 binaries.
 For all other modes, unless option `{binary, v}` or `{binary, kv}` is set, values will be converted to string if printable, otherwise kept in utf8 binary.
 
+:warning: It is strongly discouraged to use `{binary, ...}` with `{mode, record}` as it can result in `badarg` errors, especially with nested records where `v` part is a record and obviously not a binary.
+
 ## Records
 
 `jason` was created initially to handle easily Erlang records from and to JSON. 
